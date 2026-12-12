@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#05000b">
+
+    <title>Infinite Love ❤️</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+    <!-- =================================
+         CINEMATIC BACKGROUND
+    ================================== -->
+
+    <div class="background-glow"></div>
+
+
+    <!-- =================================
+         MAIN HEADING
+    ================================== -->
+
+    <div class="heading">
+        <h1>YOU ARE MY UNIVERSE</h1>
+        <p>∞ "Some hearts are connected beyond distance and time" ∞</p>
+    </div>
+
+
+    <!-- =================================
+         NEON CINEMATIC HEARTBEAT
+    ================================== -->
+
+    <div class="heartbeat-line">
+
+        <svg viewBox="0 0 2000 120" preserveAspectRatio="none">
+
+            <defs>
+
+                <linearGradient
+                    id="ecgGradient"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="0%"
+                >
+                    <stop offset="0%" stop-color="#ff35c8" stop-opacity="0.1"/>
+
+                    <stop offset="25%" stop-color="#ff35c8"/>
+
+                    <stop offset="50%" stop-color="#ffffff"/>
+
+                    <stop offset="75%" stop-color="#ff35c8"/>
+
+                    <stop offset="100%" stop-color="#ff35c8" stop-opacity="0.1"/>
+                </linearGradient>
+
+            </defs>
+
+
+            <!-- First Heartbeat Wave -->
+
+            <path
+                class="ecg-line"
+                d="
+                    M0 60
+                    H300
+                    Q315 60 325 55
+                    L345 55
+                    L365 20
+                    L390 100
+                    L415 42
+                    L435 60
+                    H700
+                    Q715 60 725 55
+                    L745 55
+                    L765 20
+                    L790 100
+                    L815 42
+                    L835 60
+                    H1000
+                "
+            />
+
+
+            <!-- Second Heartbeat Wave -->
+
+            <path
+                class="ecg-line"
+                transform="translate(1000 0)"
+                d="
+                    M0 60
+                    H300
+                    Q315 60 325 55
+                    L345 55
+                    L365 20
+                    L390 100
+                    L415 42
+                    L435 60
+                    H700
+                    Q715 60 725 55
+                    L745 55
+                    L765 20
+                    L790 100
+                    L815 42
+                    L835 60
+                    H1000
+                "
+            />
+
+        </svg>
+
+    </div>
+
+
+    <!-- =================================
+         3D HEART CONTAINER
+    ================================== -->
+
+    <div id="heart-container"></div>
+
+
+    <!-- =================================
+         FOOTER TEXT
+    ================================== -->
+
+    <div class="footer-text">
+
+        <p>ONE LOVE, INFINITE MEMORIES❤️</p>
+
+        <span>CLICK ANYWHERE TO EXPLODE THE HEART</span>
+
+    </div>
+
+
+    <!-- =================================
+         MUSIC BUTTON
+    ================================== -->
+
+    <button id="music-btn">
+        ♫ MUSIC ON
+    </button>
+
+
+    <!-- Background Music -->
+
+    <audio id="background-music" loop preload="auto">
+    <source src="./assets/music.mp3" type="audio/mpeg">
+</audio>
+
+    <!-- =================================
+         MAIN JAVASCRIPT
+    ================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

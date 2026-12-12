@@ -1,0 +1,460 @@
+
+/* =========================================
+   INFINITE LOVE - NEON CINEMATIC EDITION
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #050008;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+/* =========================================
+   CINEMATIC BACKGROUND
+========================================= */
+
+.background-glow {
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(circle at 50% 45%, rgba(255, 0, 130, 0.25), transparent 35%),
+        radial-gradient(circle at 20% 30%, rgba(120, 0, 255, 0.20), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255, 0, 60, 0.15), transparent 40%);
+
+    pointer-events: none;
+    z-index: 0;
+
+    animation: loveGlowPulse 3s ease-in-out infinite;
+}
+
+@keyframes loveGlowPulse {
+    0%, 100% {
+        filter: brightness(0.8);
+        transform: scale(1);
+    }
+
+    50% {
+        filter: brightness(1.5);
+        transform: scale(1.08);
+    }
+}
+
+/* Cinematic Light Rays */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    pointer-events: none;
+    z-index: 0;
+
+    background: conic-gradient(
+        from 0deg at 50% 50%,
+        transparent 0deg,
+        rgba(255, 0, 150, 0.08) 30deg,
+        transparent 65deg,
+        rgba(120, 0, 255, 0.08) 110deg,
+        transparent 150deg,
+        rgba(255, 0, 100, 0.08) 210deg,
+        transparent 270deg
+    );
+
+    animation: lightRotation 25s linear infinite;
+}
+
+@keyframes lightRotation {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Electric Atmosphere */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 35%,
+        rgba(100, 0, 120, 0.12) 100%
+    );
+
+    animation: electricPulse 3s infinite alternate;
+}
+
+@keyframes electricPulse {
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   PREMIUM LOVE HEADING
+========================================= */
+
+.heading {
+    position: absolute;
+    top: 8%;
+    width: 100%;
+    text-align: center;
+    z-index: 3;
+}
+
+.heading h1 {
+    font-size: clamp(24px, 5vw, 58px);
+    font-weight: 900;
+    letter-spacing: 7px;
+
+    background: linear-gradient(
+        90deg,
+        #ff1493,
+        #ffffff,
+        #c000ff,
+        #ff1493
+    );
+
+    background-size: 300% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    text-shadow:
+        0 0 12px rgba(255, 0, 170, 0.7),
+        0 0 30px rgba(180, 0, 255, 0.5);
+
+    animation:
+        headingShine 5s linear infinite,
+        headingPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes headingShine {
+    from {
+        background-position: 0% center;
+    }
+
+    to {
+        background-position: 300% center;
+    }
+}
+
+@keyframes headingPulse {
+    from {
+        filter: brightness(0.8);
+        transform: scale(1);
+    }
+
+    to {
+        filter: brightness(1.4);
+        transform: scale(1.035);
+    }
+}
+
+/* Subtitle */
+
+.heading p {
+    margin-top: 15px;
+    color: #ff9ce8;
+    letter-spacing: 6px;
+    font-size: 13px;
+
+    text-shadow:
+        0 0 10px #ff1493,
+        0 0 25px #a000ff;
+
+    animation: subtitleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes subtitleGlow {
+    from {
+        opacity: 0.55;
+        letter-spacing: 5px;
+    }
+
+    to {
+        opacity: 1;
+        letter-spacing: 8px;
+    }
+}
+
+/* =========================================
+   NEON CINEMATIC HEARTBEAT
+========================================= */
+
+.heartbeat-line {
+    position: fixed;
+    top: 50%;
+    left: 0;
+
+    transform: translateY(-50%);
+
+    width: 100%;
+    height: 160px;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 1;
+    opacity: 0.85;
+
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 12%,
+        black 88%,
+        transparent
+    );
+
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 12%,
+        black 88%,
+        transparent
+    );
+}
+
+.heartbeat-line svg {
+    width: 200%;
+    height: 100%;
+
+    overflow: visible;
+
+    animation: heartbeatTravel 4s linear infinite;
+}
+
+.ecg-line {
+    fill: none;
+
+    stroke: url(#ecgGradient);
+    stroke-width: 2.5;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    filter:
+        drop-shadow(0 0 3px #ff35c8)
+        drop-shadow(0 0 8px #ff35c8)
+        drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+
+    animation: neonHeartbeat 1.8s ease-in-out infinite;
+}
+
+@keyframes neonHeartbeat {
+    0%, 100% {
+        opacity: 0.65;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes heartbeatTravel {
+    from {
+        transform: translateX(-50%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* =========================================
+   HEART CONTAINER
+========================================= */
+
+#heart-container {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+/* =========================================
+   BOTTOM TEXT
+========================================= */
+
+.footer-text {
+    position: absolute;
+    bottom: 7%;
+    width: 100%;
+    text-align: center;
+    z-index: 3;
+}
+
+.footer-text p {
+    font-size: 20px;
+    letter-spacing: 5px;
+    color: #ff5abf;
+
+    text-shadow:
+        0 0 15px #ff008c,
+        0 0 30px #a000ff;
+
+    margin-bottom: 15px;
+}
+
+.footer-text span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #b7a0c8;
+
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* =========================================
+   MUSIC BUTTON
+========================================= */
+
+#music-btn {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+
+    z-index: 5;
+
+    background: rgba(20, 0, 25, 0.6);
+    color: #ff4fba;
+
+    border: 1px solid #ff008c;
+    padding: 12px 20px;
+
+    border-radius: 30px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 15px #ff008c;
+
+    transition: 0.3s;
+}
+
+#music-btn:hover {
+    background: #ff008c;
+    color: white;
+
+    box-shadow: 0 0 30px #ff008c;
+}
+
+/* =========================================
+   FLOATING LOVE PARTICLES
+========================================= */
+
+.love-particle {
+    position: fixed;
+    bottom: -40px;
+
+    color: #ff39b8;
+
+    text-shadow:
+        0 0 8px #ff008c,
+        0 0 18px #ff008c,
+        0 0 30px #a000ff;
+
+    pointer-events: none;
+    z-index: 1;
+
+    opacity: 0;
+
+    animation: floatingLove linear infinite;
+}
+
+@keyframes floatingLove {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.9;
+    }
+
+    80% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .heading h1 {
+        letter-spacing: 3px;
+    }
+
+    .heading p {
+        letter-spacing: 3px;
+        font-size: 10px;
+    }
+
+    .footer-text p {
+        font-size: 14px;
+    }
+
+    .footer-text span {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    #music-btn {
+        top: 15px;
+        right: 15px;
+
+        padding: 9px 13px;
+        font-size: 10px;
+    }
+
+    .heartbeat-line {
+        height: 110px;
+    }
+
+    .ecg-line {
+        stroke-width: 2;
+    }
+}
+
+/* =========================================
+   SMOOTH ANIMATIONS
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .heartbeat-line svg,
+    .ecg-line {
+        animation: none;
+    }
+}
